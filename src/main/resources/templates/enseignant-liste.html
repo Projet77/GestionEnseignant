@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Enseignants</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1 class="my-4">Liste des Enseignants</h1>
+    <a th:href="@{/enseignant/create}" class="btn btn-primary mb-3">Ajouter un Enseignant</a>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Matricule</th>
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Adresse</th>
+            <th>Téléphone</th>
+            <th>Mail</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="enseignant : ${enseignants}">
+            <td th:text="${enseignant.matricule}"></td>
+            <td th:text="${enseignant.prenom}"></td>
+            <td th:text="${enseignant.nom}"></td>
+            <td th:text="${enseignant.adresse}"></td>
+            <td th:text="${enseignant.telephone}"></td>
+            <td th:text="${enseignant.mail}"></td>
+            <td th:text="${enseignant.statut}"></td>
+            <td>
+                <a th:href="@{/enseignant/edit/{id}(id=${enseignant.id})}" class="btn btn-sm btn-warning">Modifier</a>
+                <a th:href="@{/enseignant/delete/{id}(id=${enseignant.id})}" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

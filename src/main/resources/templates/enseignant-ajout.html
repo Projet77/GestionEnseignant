@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un Enseignant</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1 class="my-4">Ajouter un Enseignant</h1>
+    <form th:action="@{/enseignant/save}" th:object="${enseignant}" method="post">
+        <div class="form-group">
+            <label for="matricule">Matricule</label>
+            <input type="text" class="form-control" id="matricule" th:field="*{matricule}">
+        </div>
+        <div class="form-group">
+            <label for="prenom">Prénom</label>
+            <input type="text" class="form-control" id="prenom" th:field="*{prenom}">
+        </div>
+        <div class="form-group">
+            <label for="nom">Nom</label>
+            <input type="text" class="form-control" id="nom" th:field="*{nom}">
+        </div>
+        <div class="form-group">
+            <label for="adresse">Adresse</label>
+            <input type="text" class="form-control" id="adresse" th:field="*{adresse}">
+        </div>
+        <div class="form-group">
+            <label for="telephone">Téléphone</label>
+            <input type="text" class="form-control" id="telephone" th:field="*{telephone}">
+        </div>
+        <div class="form-group">
+            <label for="mail">Mail</label>
+            <input type="email" class="form-control" id="mail" th:field="*{mail}">
+        </div>
+        <div class="form-group">
+            <label for="statut">Statut</label>
+            <select class="form-control" id="statut" th:field="*{statut}">
+                <option th:each="s : ${T(org.uasz.enums.Statut).values()}" th:value="${s}" th:text="${s}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </form>
+</div>
+</body>
+</html>
